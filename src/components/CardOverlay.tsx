@@ -3,6 +3,7 @@ import type { RichContentBlock } from "@/data/projects";
 import { thock } from "@/lib/sound";
 import { IconClose } from "./icons";
 import { LoadingImage } from "./LoadingImage";
+import { Marker } from "./AiText";
 
 const contentWrapper =
   "mx-auto w-full max-w-4xl flex flex-col gap-8 text-center text-base md:text-lg font-medium leading-relaxed text-ink-soft text-pretty";
@@ -193,11 +194,13 @@ export function CardOverlay({
                       {description.split("\n\n").map((paragraph, idx) => {
                         if (paragraph.trim() === "Patent") {
                           return (
-                            <div
-                              key={idx}
-                              className="lcd mx-auto inline-flex items-center rounded-full px-6 py-2.5 text-sm font-extrabold uppercase tracking-[0.18em]"
-                            >
-                              Patent
+                            <div key={idx} className="mx-auto">
+                              <Marker
+                                delay={500}
+                                className="font-display text-3xl font-extrabold leading-tight tracking-[-0.035em] text-ink-strong md:text-4xl"
+                              >
+                                Patent
+                              </Marker>
                             </div>
                           );
                         }

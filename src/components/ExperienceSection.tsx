@@ -5,6 +5,7 @@ import { SectionHeader } from "./SectionHeader";
 import { ScrollTuner } from "./ScrollTuner";
 import { IconArrowUpRight } from "./icons";
 import { LoadingImage } from "./LoadingImage";
+import { Marker } from "./AiText";
 import { Route } from "@/routes/index";
 import { useNavigate } from "@tanstack/react-router";
 
@@ -51,9 +52,17 @@ export function ExperienceSection() {
                 <span className="press-xs rounded-full px-3.5 py-1.5 text-xs font-bold tabular-nums text-ink-soft">
                   {exp.date}
                 </span>
-                {exp.badge ? (
+                {exp.badge?.marker ? (
+                  <Marker
+                    delay={900}
+                    flush
+                    className="mr-[0.3em] font-display text-xl font-extrabold leading-none tracking-[-0.02em] text-ink-strong"
+                  >
+                    {exp.badge.label}
+                  </Marker>
+                ) : exp.badge ? (
                   <span className="lcd rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em]">
-                    {exp.badge}
+                    {exp.badge.label}
                   </span>
                 ) : showCardNumbers ? (
                   <span className="text-xs font-bold text-ink-faint">

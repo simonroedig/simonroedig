@@ -1,3 +1,4 @@
+import allinImg from "@/assets/career/allin.jpg";
 import bshImg from "@/assets/career/bsh.jpg";
 import rohdeImg from "@/assets/career/rohde.jpg";
 import bmwImg from "@/assets/career/bmw.jpg";
@@ -14,10 +15,31 @@ export type Experience = {
   image: string;
   shortDescription: string;
   fullDescription: string;
+  badge?: string; // small LCD label on the card, e.g. "Patent"
 };
 
 // Newest first
 export const experiences: Experience[] = [
+  {
+    id: "allin",
+    company: "ALL IN GROUP",
+    role: "AI Enablement Manager · Data & AI Team",
+    date: "12/2026 - Present",
+    sortDate: "2026-12",
+    color: "#c7306e",
+    image: allinImg,
+    badge: "Now",
+    shortDescription: "Helping teams across the group bring AI into their daily work.",
+    fullDescription: `Since December 2026, I have been working as AI Enablement Manager in the Data & AI team at ALL IN GROUP in Munich, the company behind MYPOSTER, JUNIQE, Kartenliebe, ArtPhotoLimited and Printhouse.
+
+My job is to help teams across the group bring AI into their daily work. I am the first point of contact for functional and technical questions about our AI tools, licenses and MCP integrations, and I keep an eye on AI costs across our existing systems, so that we use AI safely and efficiently.
+
+Beyond that, I own use cases from end to end, for example tools for capturing production costs and an AI agent that automates damage and loss claims with shipping carriers. I also run workshops and 1:1 coachings to support my colleagues through the AI transformation.
+
+Around Christmas, our busiest season, I also help out in our production, which keeps me close to how our products are made and where AI can make a real difference.
+
+This role brings together everything I have worked towards: my background in Human-Computer Interaction, my experience in UX/UI design and software engineering, and my fascination with how people and AI work together.`
+  },
   {
     id: "bsh",
     company: "B/S/H/",
@@ -26,6 +48,7 @@ export const experiences: Experience[] = [
     sortDate: "2025-07",
     color: "#f4724a",
     image: bshImg,
+    badge: "Patent",
     shortDescription: "Developed concepts and prototypes for ovens, cooktops, and air fryers.",
     fullDescription: `Disclaimer: Due to contractual obligations with BSH and the public availability of my website, I am unable to disclose specific details regarding the projects I worked on. Therefore, I will only provide a brief and general overview about my time at BSH.
 

@@ -5,6 +5,7 @@ import { SpeakerGrille } from "./SpeakerGrille";
 import { Marker } from "./AiText";
 import { IconArrowDown, IconGithub, IconLinkedIn, IconMail, IconYoutube } from "./icons";
 import { thock } from "@/lib/sound";
+import { profile } from "@/data/profile";
 
 const calculateAge = (birthDate: Date) => {
   const today = new Date();
@@ -36,7 +37,7 @@ type Stage = { width: number; height: number; radio: number; offset: number };
 
 /**
  * On desktop, sizes the radio so it is exactly as tall as the text column
- * (from "Product Designer" down to the bottom of the buttons).
+ * (from the title above the name down to the bottom of the buttons).
  */
 function useStageFit() {
   const introRef = useRef<HTMLDivElement>(null);
@@ -150,7 +151,7 @@ export function HeroSection() {
             style={{ animationDelay: "80ms" }}
           >
             <span className="press-xs h-[3px] w-10 rounded-full lg:hidden" />
-            Product Designer
+            {profile.title}
             <span className="press-xs h-[3px] w-10 rounded-full" />
           </div>
 
@@ -175,10 +176,11 @@ export function HeroSection() {
               className="col-span-2 font-display max-md:text-center text-[clamp(1.6rem,6.5vw,2rem)] font-bold leading-tight tracking-[-0.03em] text-ink animate-rise-in md:col-span-1 md:col-start-2 md:self-start md:text-[2.1rem] lg:text-[clamp(1.75rem,2.6vw,2.4rem)]"
               style={{ animationDelay: "260ms" }}
             >
-              From idea{" "}
-              {/* "to product." stays together; once the line is in, the marker swipes over the goal */}
+              {profile.tagline.lead}{" "}
+              {/* the end stays together; once the line is in, the marker swipes over it */}
               <span className="whitespace-nowrap">
-                to <Marker delay={1250}>product.</Marker>
+                {profile.tagline.nowrap}
+                <Marker delay={1250}>{profile.tagline.mark}</Marker>
               </span>
             </p>
           </div>
@@ -190,10 +192,7 @@ export function HeroSection() {
             className="max-w-xl text-base font-medium leading-relaxed text-ink-soft animate-rise-in md:text-lg max-lg:mx-auto max-lg:text-center"
             style={{ animationDelay: "380ms" }}
           >
-            I take new products from the first idea to the finished implementation: research and
-            concepts, prototypes and user studies, refined through UX and UI iterations. Being a
-            developer as well, I can judge feasibility early, speak engineering&rsquo;s language and
-            use AI where it genuinely speeds up the process.
+            {profile.intro}
           </p>
 
           <div

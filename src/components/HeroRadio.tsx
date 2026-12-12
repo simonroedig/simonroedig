@@ -4,39 +4,12 @@ import { useTheme } from "@/hooks/use-theme";
 import { useCursorLight } from "@/hooks/use-cursor-light";
 import { DeviceSwitch } from "./DeviceSwitch";
 import { CaptionFade } from "./AiText";
-// The path from idea to product, told in first person. `ai` is where AI
-// speeds up each stage (shown in AI Boost mode); `mark` gets the green marker.
-const STATIONS = [
-  {
-    name: "Concepts",
-    caption: "I research, ideate and shape concepts.",
-    ai: "AI aids my research and ideation.",
-    mark: "research and ideation.",
-  },
-  {
-    name: "Prototypes",
-    caption: "I build physical and digital prototypes.",
-    ai: "I iterate fast, building prototypes with AI and code.",
-    mark: "AI and code.",
-  },
-  {
-    name: "User Studies",
-    caption: "I run user studies and iterate on UX/UI.",
-    ai: "I've introduced ways to run and analyze studies faster with AI.",
-    mark: "faster",
-  },
-  {
-    name: "Product",
-    caption: "I implement it, from frontend to backend.",
-    ai: "I build, test and ship the product, using AI where it helps.",
-    mark: "build, test and ship",
-  },
-];
-const HOME_CAPTION = "From idea to product.";
-const AI_INTRO = "Here's how I work with AI.";
-const AI_INTRO_MARK = "with AI.";
-const AI_FINAL = "I bring AI into every stage and help the whole team move faster.";
-const AI_FINAL_MARK = "every stage";
+import { profile } from "@/data/profile";
+// What the radio tunes through comes from the current profile (src/data/profile.ts):
+// each station's caption, and in AI Boost mode where AI comes in (`mark` gets the green marker).
+const { stations: STATIONS, home: HOME_CAPTION } = profile.radio;
+const { aiIntro: AI_INTRO, aiIntroMark: AI_INTRO_MARK } = profile.radio;
+const { aiFinal: AI_FINAL, aiFinalMark: AI_FINAL_MARK } = profile.radio;
 
 // AI Boost scan timing
 const INTRO_MS = 2800; // intro line, shown at the rest position
@@ -219,7 +192,7 @@ export function HeroRadio() {
       setAi(false);
       setAiPhase("stages");
       clack();
-      tuneTo(-1, true); // back to rest: "From idea to product."
+      tuneTo(-1, true); // back to rest, showing HOME_CAPTION
     });
   }, [stopScan, tuneTo]);
 
@@ -666,11 +639,11 @@ export function HeroRadio() {
                 ref={rollerRef}
                 role="slider"
                 tabIndex={0}
-                aria-label="Tuner: from idea to product"
+                aria-label={`Tuner: ${HOME_CAPTION}`}
                 aria-valuemin={-1}
                 aria-valuemax={LAST}
                 aria-valuenow={station}
-                aria-valuetext={current?.name ?? "Start: from idea to product"}
+                aria-valuetext={current?.name ?? `Start: ${HOME_CAPTION}`}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}

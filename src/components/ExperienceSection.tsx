@@ -51,9 +51,9 @@ export function ExperienceSection() {
                 <span className="press-xs rounded-full px-3.5 py-1.5 text-xs font-bold tabular-nums text-ink-soft">
                   {exp.date}
                 </span>
-                {exp.id === "bsh" ? (
+                {exp.badge ? (
                   <span className="lcd rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em]">
-                    Patent
+                    {exp.badge}
                   </span>
                 ) : showCardNumbers ? (
                   <span className="text-xs font-bold text-ink-faint">

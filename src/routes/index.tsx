@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HeroSection } from "@/components/HeroSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { profile } from "@/data/profile";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -13,16 +14,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Simon Rödig - Website" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Simon Rödig, HCI graduate and UX/Product Designer based in Germany. Combining design craft with engineering to ship human-centric, AI-augmented products.",
-      },
-      { property: "og:title", content: "Simon Rödig, Product Designer: From idea to product." },
-      {
-        property: "og:description",
-        content: "Portfolio of Simon Rödig, HCI graduate and UX/Product Designer based in Germany.",
-      },
+      { name: "description", content: profile.meta.description },
+      { property: "og:title", content: profile.meta.ogTitle },
+      { property: "og:description", content: profile.meta.ogDescription },
       { property: "og:type", content: "website" },
     ],
   }),

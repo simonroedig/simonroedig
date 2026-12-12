@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
 export type CaptionKind = "plain" | "ai" | "final";
 
@@ -60,17 +60,29 @@ export function Marker({
   children,
   className = "",
   flush = false,
+  tone = "ai",
 }: {
   delay: number;
   children: ReactNode;
   className?: string;
   /** No side margins: the text keeps its place (e.g. a heading on the page's edge). */
   flush?: boolean;
+  /** Green for AI (default), grey that follows the theme, or the ALL IN GROUP red. */
+  tone?: "ai" | "neutral" | "brand";
 }) {
+  const colors =
+    tone === "ai"
+      ? {}
+      : { "--ai-mark-bg": `var(--${tone}-mark-bg)`, "--ai-mark-ink": `var(--${tone}-mark-ink)` };
   return (
     <span
       className={`relative isolate inline-block whitespace-nowrap ${flush ? "" : "mx-[0.2em]"} ${className}`}
-      style={{ animation: `mark-ink 0.3s ease ${delay + 120}ms forwards` }}
+      style={
+        {
+          ...colors,
+          animation: `mark-ink 0.3s ease ${delay + 120}ms forwards`,
+        } as CSSProperties
+      }
     >
       <span
         aria-hidden="true"

@@ -180,7 +180,9 @@ export function HeroSection() {
               {/* the end stays together; once the line is in, the marker swipes over it */}
               <span className="whitespace-nowrap">
                 {profile.tagline.nowrap}
-                <Marker delay={1250}>{profile.tagline.mark}</Marker>
+                <Marker delay={1250} className="mt-[0.16em]">
+                  {profile.tagline.mark}
+                </Marker>
               </span>
             </p>
           </div>

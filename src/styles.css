@@ -87,6 +87,10 @@
   --ai-lcd: #3d6631; /* readable green on the pale LCD glass */
   --ai-mark-bg: #5f7f53;
   --ai-mark-ink: #ffffff;
+  --neutral-mark-bg: #3b414b; /* grey highlighter, e.g. "Patent" */
+  --neutral-mark-ink: #ffffff;
+  --brand-mark-bg: #f13862; /* ALL IN GROUP red, e.g. "Now" */
+  --brand-mark-ink: #ffffff;
   /* university filter */
   --uni-hi: #edb7a2;
   --uni: #d48f75;
@@ -158,6 +162,8 @@
   --go-ink: #a9cf99;
   --ai-mark-bg: #9cc08c;
   --ai-mark-ink: #1b2016;
+  --neutral-mark-bg: #d4d9e0;
+  --neutral-mark-ink: #1b1f25;
   --graphite-hi: #a6aeb9;
   --graphite: #88919c;
   --graphite-deep: #6a737e;

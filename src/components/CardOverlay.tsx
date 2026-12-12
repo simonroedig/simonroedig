@@ -197,6 +197,7 @@ export function CardOverlay({
                             <div key={idx} className="mx-auto">
                               <Marker
                                 delay={500}
+                                tone="neutral"
                                 className="font-display text-3xl font-extrabold leading-tight tracking-[-0.035em] text-ink-strong md:text-4xl"
                               >
                                 Patent

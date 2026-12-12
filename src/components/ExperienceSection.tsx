@@ -52,18 +52,15 @@ export function ExperienceSection() {
                 <span className="press-xs rounded-full px-3.5 py-1.5 text-xs font-bold tabular-nums text-ink-soft">
                   {exp.date}
                 </span>
-                {exp.badge?.marker ? (
+                {exp.badge ? (
                   <Marker
                     delay={900}
                     flush
+                    tone={exp.badge.tone}
                     className="mr-[0.3em] font-display text-xl font-extrabold leading-none tracking-[-0.02em] text-ink-strong"
                   >
                     {exp.badge.label}
                   </Marker>
-                ) : exp.badge ? (
-                  <span className="lcd rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em]">
-                    {exp.badge.label}
-                  </span>
                 ) : showCardNumbers ? (
                   <span className="text-xs font-bold text-ink-faint">
                     {String(experiences.length - i).padStart(2, "0")}

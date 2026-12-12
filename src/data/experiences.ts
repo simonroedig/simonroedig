@@ -15,8 +15,8 @@ export type Experience = {
   image: string;
   shortDescription: string;
   fullDescription: string;
-  // label in the card's top right: an LCD pill, or with `marker` the green highlighter
-  badge?: { label: string; marker?: boolean };
+  // label in the card's top right, drawn with the highlighter in a grey or the brand red
+  badge?: { label: string; tone: "neutral" | "brand" };
 };
 
 // Newest first
@@ -29,7 +29,7 @@ export const experiences: Experience[] = [
     sortDate: "2026-12",
     color: "#c7306e",
     image: allinImg,
-    badge: { label: "Now" },
+    badge: { label: "Now", tone: "brand" },
     shortDescription: "Helping teams across the group bring AI into their daily work.",
     fullDescription: `Since December 2026, I have been working as AI Enablement Manager in the Data & AI team at ALL IN GROUP in Munich, the company behind MYPOSTER, JUNIQE, Kartenliebe, ArtPhotoLimited and Printhouse.
 
@@ -49,7 +49,7 @@ This role brings together everything I have worked towards: my background in Hum
     sortDate: "2025-07",
     color: "#f4724a",
     image: bshImg,
-    badge: { label: "Patent", marker: true },
+    badge: { label: "Patent", tone: "neutral" },
     shortDescription: "Developed concepts and prototypes for ovens, cooktops, and air fryers.",
     fullDescription: `Disclaimer: Due to contractual obligations with BSH and the public availability of my website, I am unable to disclose specific details regarding the projects I worked on. Therefore, I will only provide a brief and general overview about my time at BSH.
 
